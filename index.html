@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Love Story ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 580px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.17);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.18);
+    animation: fadeIn 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 18px 0;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    margin: 9px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.yes {
+    background: #ff1744;
+    color: white;
+}
+
+.no, .music {
+    background: white;
+    color: #ff1744;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.time-box {
+    background: rgba(255,255,255,.23);
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 65px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 1s ease;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,.3);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 20%;
+    background: white;
+    border-radius: 10px;
+    transition: width .5s;
+}
+
+.promise {
+    background: rgba(255,255,255,.17);
+    border-radius: 15px;
+    padding: 13px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.footer {
+    font-size: 13px;
+    margin-top: 25px;
+    opacity: .8;
+}
+
+@media(max-width:450px) {
+    h1 { font-size: 25px; }
+    h2 { font-size: 19px; }
+    p { font-size: 15px; }
+    .container { padding: 25px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="music" loop preload="auto">
+    <source src="./proposal.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: PROPOSAL -->
+<div class="container page active" id="page1">
+
+    <div class="heart">❤️</div>
+
+    <h1>Hey My Special Person! 🥰</h1>
+
+    <p>
+        I have something special to tell you.
+
+        Every time I talk to you, my day becomes
+        a little brighter.
+
+        Your smile, your words, your presence...
+        everything makes me happy.
+
+        I don't know what the future holds,
+        but I know I want you in it. ❤️
+    </p>
+
+    <h2>⏳ Our Special Countdown</h2>
+
+    <div class="countdown">
+        <div class="time-box">
+            <span id="days">02</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+    </div>
+
+    <h2>💍 Will You Be Mine Forever?</h2>
+
+    <button class="yes" onclick="sayYes()">
+        YES! ❤️
+    </button>
+
+    <button class="no" onclick="sayNo()">
+        NO 🙈
+    </button>
+
+    <p id="response"></p>
+
+    <button class="music" onclick="toggleMusic()">
+        🎵 Play / Pause Music
+    </button>
+    
+    <button class="music" onclick="testMusic()">
+    🎧 TEST MUSIC
+</button>
+
+<p id="musicStatus"></p>
+
+    <div class="footer">
+        Made with endless love ❤️
+    </div>
+</div>
+
+
+<!-- PAGE 2: CELEBRATION -->
+<div class="container page" id="page2">
+
+    <div class="heart">💖</div>
+
+    <h1>WAITTTT!!! 🥹</h1>
+
+    <h2>YOU SAID YES!!! 😭❤️</h2>
+
+    <p>
+        Is this really happening?
+
+        You just made me the happiest person
+        in the entire world!
+
+        My heart is literally dancing right now.
+
+        I have so much to tell you...
+    </p>
+
+    <h1>THANK YOU, MY LOVE! 💍</h1>
+
+    <button class="yes" onclick="nextPage(3)">
+        OPEN YOUR LOVE LETTER 💌
+    </button>
+
+</div>
+
+
+<!-- PAGE 3: LOVE LETTER -->
+<div class="container page" id="page3">
+
+    <div class="progress">
+        <div class="progress-bar" style="width:40%"></div>
+    </div>
+
+    <div class="heart">💌</div>
+
+    <h1>My Dearest Love ❤️</h1>
+
+    <p>
+        First of all, thank you for accepting me.
+
+        I wish I could explain how happy I am
+        at this very moment.
+
+        You are not just someone special to me.
+        You are someone who makes ordinary
+        moments feel extraordinary.
+
+        I want to know every little thing about you.
+
+        I want to hear your stories,
+        share your happiness,
+        understand your silence
+        and be there when life gets difficult.
+
+        I don't need a perfect love story.
+
+        I just want a real one,
+        with you. 🥹
+    </p>
+
+    <h2>YOU ARE MY FAVOURITE PERSON! 💗</h2>
+
+    <button class="yes" onclick="nextPage(4)">
+        READ MY PROMISES 🤞
+    </button>
+
+</div>
+
+
+<!-- PAGE 4: PROMISES -->
+<div class="container page" id="page4">
+
+    <div class="progress">
+        <div class="progress-bar" style="width:60%"></div>
+    </div>
+
+    <div class="heart">🤞</div>
+
+    <h1>My Little Promises To You ❤️</h1>
+
+    <div class="promise">
+        💗 I promise to respect you and your feelings.
+    </div>
+
+    <div class="promise">
+        🥹 I promise to listen to you, even when
+        you just need someone to hear you.
+    </div>
+
+    <div class="promise">
+        🌹 I promise to support your dreams
+        and celebrate your achievements.
+    </div>
+
+    <div class="promise">
+        🤝 I promise to communicate honestly
+        and work through difficult moments together.
+    </div>
+
+    <div class="promise">
+        💕 I promise to appreciate the little
+        things that make you who you are.
+    </div>
+
+    <div class="promise">
+        ❤️ I promise to keep choosing kindness,
+        care and love.
+    </div>
+
+    <h2>Not just words, but intentions. 💍</h2>
+
+    <button class="yes" onclick="nextPage(5)">
+        ONE LAST SURPRISE 🎁
+    </button>
+
+</div>
+
+
+<!-- PAGE 5: FOREVER -->
+<div class="container page" id="page5">
+
+    <div class="progress">
+        <div class="progress-bar" style="width:100%"></div>
+    </div>
+
+    <div class="heart">💞</div>
+
+    <h1>Our Beautiful Beginning ❤️</h1>
+
+    <p>
+        Today is not just about saying YES.
+
+        Today is about starting something beautiful.
+
+        I want to make memories with you.
+
+        I want to laugh with you until our stomachs hurt.
+
+        I want to celebrate your smallest victories.
+
+        I want to be your biggest supporter.
+
+        And whenever life gets hard,
+        I hope we remember why we chose each other.
+
+        Thank you for becoming a beautiful
+        part of my life.
+    </p>
+
+    <h1>IT'S YOU. ALWAYS YOU. 🥹❤️</h1>
+
+    <h2>Two Hearts, One Beautiful Story 💍</h2>
+
+    <div style="font-size:35px;margin:20px;">
+        💕 💖 💞 💗 💘
+    </div>
+
+    <p>
+        This is only the beginning of our story...
+    </p>
+
+    <button class="yes" onclick="celebrateAgain()">
+        SEND MORE LOVE ❤️
+    </button>
+
+    <div class="footer">
+        Forever starts with us. ❤️
+    </div>
+
+</div>
+
+
+<script>
+
+// 48 HOUR COUNTDOWN
+let deadline = localStorage.getItem("loveDeadline");
+
+if (!deadline) {
+    deadline = Date.now() + 48 * 60 * 60 * 1000;
+    localStorage.setItem("loveDeadline", deadline);
+}
+
+deadline = Number(deadline);
+
+function updateCountdown() {
+
+    let remaining = Math.max(0, deadline - Date.now());
+
+    let d = Math.floor(remaining / 86400000);
+    let h = Math.floor((remaining / 3600000) % 24);
+    let m = Math.floor((remaining / 60000) % 60);
+    let s = Math.floor((remaining / 1000) % 60);
+
+    document.getElementById("days").textContent =
+        String(d).padStart(2,"0");
+
+    document.getElementById("hours").textContent =
+        String(h).padStart(2,"0");
+
+    document.getElementById("minutes").textContent =
+        String(m).padStart(2,"0");
+
+    document.getElementById("seconds").textContent =
+        String(s).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+// MUSIC
+function toggleMusic() {
+
+    let music = document.getElementById("music");
+
+    if (music.paused) {
+        music.play().catch(() => {
+            alert("Please check that proposal.mp3 exists!");
+        });
+    } else {
+        music.pause();
+    }
+}
+
+
+// PAGE NAVIGATION
+function nextPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    for (let i=0; i<15; i++) {
+        createHeart();
+    }
+}
+
+
+// YES BUTTON
+function sayYes() {
+
+    nextPage(2);
+
+    for (let i=0; i<50; i++) {
+        createHeart();
+    }
+
+    // Start music after the user's click
+    let music = document.getElementById("music");
+
+    music.play().catch(() => {
+        console.log("Music needs a manual tap.");
+    });
+}
+
+
+// NO BUTTON
+function sayNo() {
+
+    document.getElementById("response").innerHTML =
+        "Awww 🥺 Think about it once more... ❤️";
+}
+
+
+// FLOATING HEARTS
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),9000);
+}
+
+setInterval(createHeart,800);
+
+
+// FINAL CELEBRATION
+function celebrateAgain() {
+
+    for(let i=0; i<70; i++) {
+        setTimeout(createHeart, i*60);
+    }
+
+    alert("I LOVE YOU SO MUCH! ❤️🥹💍");
+}
+// MUSIC TEST FUNCTION
+function testMusic() {
+
+    const music = document.getElementById("music");
+    const status = document.getElementById("musicStatus");
+
+    music.play()
+    .then(() => {
+        status.innerText = "❤️ SUCCESS! YOUR SONG IS PLAYING!";
+    })
+    .catch(error => {
+        status.innerText = "ERROR: " + error.message;
+        console.error(error);
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
